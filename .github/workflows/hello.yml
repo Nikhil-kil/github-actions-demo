@@ -1,0 +1,26 @@
+name: Hello World
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Say hello
+        run: echo "Hello from GitHub Actions!"
+      
+      - name: Show date
+        run: date
+      
+      - name: Show system info
+        run: |
+          echo "OS: $RUNNER_OS"
+          echo "Workflow: $GITHUB_WORKFLOW"
+          echo "Repository: $GITHUB_REPOSITORY"
+      
+      - name: List files
+        run: ls -la
